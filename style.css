@@ -221,7 +221,6 @@ a {
     color: var(--accent-cyan);
 }
 
-/* About specifics */
 /* --- ABOUT SECTION --- */
 .about, .page-section {
     background-color: var(--bg-dark);
@@ -231,15 +230,6 @@ a {
     flex-direction: column;
     align-items: center;
     text-align: center;
-}
-
-.section-title {
-    font-size: 36px;
-    margin-bottom: 40px;
-}
-
-.section-title span {
-    color: var(--accent-cyan);
 }
 
 .profile-container {
@@ -370,7 +360,7 @@ a {
 
     .hero-content h1 { font-size: 36px; }
     .hero-content h2 { font-size: 24px; }
-} /* <--- The fixed bracket! */
+}
 
 
 /* --- NEW CONTACT PAGE LAYOUT --- */
@@ -461,4 +451,108 @@ a {
 @media (max-width: 600px) {
     .new-contact-form .input-box input { width: 100%; }
     .site-footer { flex-direction: column; gap: 15px; text-align: center; }
+}
+
+/* --- MOVING SKILLS MARQUEE SECTION --- */
+.skills-marquee {
+    background-color: var(--bg-light);
+    padding: 60px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 50px; /* Space between the two rows */
+    overflow: hidden; /* Hides the scrollbar */
+    width: 100vw;
+}
+
+.marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+}
+
+/* Fading gradients on the left and right edges */
+.marquee-wrapper::before,
+.marquee-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 150px;
+    height: 100%;
+    z-index: 2;
+}
+
+.marquee-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg-light) 0%, transparent 100%);
+}
+
+.marquee-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg-light) 0%, transparent 100%);
+}
+
+/* The actual moving track */
+.marquee-track {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+}
+
+/* Visual styling for the Logo Badges */
+.skill-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;         
+    height: 80px;        
+    background: var(--bg-dark);
+    border-radius: 50%;   
+    border: 2px solid var(--accent-cyan);
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+}
+
+.skill-item:hover {
+    transform: scale(1.1); 
+    box-shadow: 0 4px 20px rgba(0, 210, 255, 0.5); 
+    background: var(--accent-cyan); 
+}
+
+.skill-item i {
+    font-size: 35px;      
+    color: var(--accent-cyan);
+    transition: color 0.3s ease;
+}
+
+.skill-item:hover i {
+    color: var(--bg-dark); 
+}
+
+/* --- ANIMATION KEYFRAMES --- */
+.left-to-right {
+    animation: scrollLeftToRight 25s linear infinite;
+}
+
+@keyframes scrollLeftToRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+}
+
+.right-to-left {
+    animation: scrollRightToLeft 25s linear infinite;
+}
+
+@keyframes scrollRightToLeft {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+/* --- CENTER BOTTOM BUTTON --- */
+.center-buttons {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
 }
